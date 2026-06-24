@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#14120E" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Mahdieh ✨" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icons/icon-192x192.png" />
+  <title>Mahdieh ✨ Planner</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+<div id="app">
+
+  <!-- ═══ Sidebar Navigation ═══ -->
+  <nav class="sidebar">
+    <div class="sidebar-logo">
+      <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <circle cx="16" cy="16" r="14" stroke="#8A9050" stroke-width="1.5"/>
+        <text x="16" y="21" text-anchor="middle" fill="#F2F0EB" font-family="Georgia,serif" font-size="14">M</text>
+      </svg>
+    </div>
+
+    <button class="nav-item active" data-page="day">
+      <span class="nav-icon">◻</span>
+      <span class="nav-label">روز</span>
+    </button>
+    <button class="nav-item" data-page="week">
+      <span class="nav-icon">▦</span>
+      <span class="nav-label">هفته</span>
+    </button>
+    <button class="nav-item" data-page="month">
+      <span class="nav-icon">▤</span>
+      <span class="nav-label">ماه</span>
+    </button>
+    <button class="nav-item" data-page="brainstorm">
+      <span class="nav-icon">◈</span>
+      <span class="nav-label">کارها</span>
+    </button>
+    <button class="nav-item" data-page="ideas">
+      <span class="nav-icon">◇</span>
+      <span class="nav-label">ایده‌ها</span>
+    </button>
+    <button class="nav-item" data-page="tools">
+      <span class="nav-icon">⬡</span>
+      <span class="nav-label">ابزار</span>
+    </button>
+    <button class="nav-item" data-page="dashboard">
+      <span class="nav-icon">◉</span>
+      <span class="nav-label">داشبورد</span>
+    </button>
+    <button class="nav-item" data-page="voice">
+      <span class="nav-icon">◎</span>
+      <span class="nav-label">صوتی</span>
+    </button>
+
+    <div class="sidebar-bottom">
+      <button class="nav-item" data-page="settings">
+        <span class="nav-icon">⚙</span>
+        <span class="nav-label">تنظیم</span>
+      </button>
+    </div>
+  </nav>
+
+  <!-- ═══ Main Content ═══ -->
+  <div class="main">
+
+    <!-- Header -->
+    <header class="app-header">
+      <div class="header-title">Mahdieh <span>✨</span></div>
+      <div class="header-meta">
+        <div>
+          <div class="header-date-persian">—</div>
+          <div class="header-date-gregorian">—</div>
+        </div>
+        <div id="live-clock" style="font-family:var(--font-display);font-size:20px;font-weight:300;min-width:50px;text-align:left">—</div>
+      </div>
+    </header>
+
+    <!-- ═══ Page: Day ═══ -->
+    <div id="page-day" class="page active">
+      <div class="page-content">
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:20px">
+          <div style="display:flex;gap:8px;align-items:center">
+            <button id="btn-prev-day" class="month-nav-btn">→</button>
+            <h2 id="day-view-title" style="font-family:var(--font-display);font-size:20px;font-weight:400">—</h2>
+            <button id="btn-next-day" class="month-nav-btn">←</button>
+          </div>
+          <button id="btn-today" class="btn-secondary" style="font-size:12px;padding:6px 14px">امروز</button>
+        </div>
+
+        <div class="day-view-grid">
+
+          <!-- Schedule Sheet -->
+          <div class="schedule-sheet">
+            <div class="schedule-header">
+              <div class="schedule-title">برنامه روز</div>
+              <div style="font-size:12px;color:var(--ink-muted)">۲۴ ساعت</div>
+            </div>
+            <div class="schedule-scroll">
+              <div id="current-time-line"></div>
+              <div id="schedule-rows"></div>
+            </div>
+          </div>
+
+          <!-- Right Panel -->
+          <div class="right-panel">
+
+            <!-- Prayer Times -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">اوقات شرعی تهران</div>
+                <div style="font-size:11px;color:var(--ink-muted)">افق شرعی</div>
+              </div>
+              <div class="card-body" style="padding-top:10px">
+                <div class="prayer-grid" id="prayer-times-display"></div>
+              </div>
+            </div>
+
+            <!-- Water Tracker -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">آب روزانه</div>
+              </div>
+              <div class="card-body" id="water-tracker" style="padding:8px 16px"></div>
+            </div>
+
+            <!-- Mood Tracker -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">حال امروز</div>
+              </div>
+              <div class="card-body" id="mood-tracker" style="padding:8px 16px"></div>
+            </div>
+
+            <!-- Pomodoro -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">پومودورو</div>
+              </div>
+              <div class="card-body" id="pomodoro-display" style="padding:8px 16px"></div>
+            </div>
+
+            <!-- Habits -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">عادت‌ها</div>
+                <div style="font-size:11px;color:var(--ink-muted)">امروز</div>
+              </div>
+              <div class="card-body">
+                <div id="habit-list" class="habit-list"></div>
+              </div>
+            </div>
+
+            <!-- Daily Note -->
+            <div class="card">
+              <div class="card-header">
+                <div class="card-title">یادداشت روزانه</div>
+              </div>
+              <div class="card-body">
+                <textarea id="daily-note" class="daily-note" placeholder="یادداشت آزاد روز..."></textarea>
+              </div>
+            </div>
+
+          </div><!-- /right-panel -->
+        </div><!-- /day-view-grid -->
+      </div>
+    </div>
+
+    <!-- ═══ Page: Week ═══ -->
+    <div id="page-week" class="page">
+      <div class="page-content">
+        <div class="month-header-row">
+          <h2 style="font-family:var(--font-display);font-size:24px;font-weight:400">نمای هفتگی</h2>
+        </div>
+        <div style="display:grid;grid-template-columns:repeat(7,1fr);gap:0;margin-bottom:8px;text-align:center">
+          <div style="font-size:11px;color:var(--ink-muted);padding:4px">ش</div>
+          <div style="font-size:11px;color:var(--ink-muted);padding:4px">ی</div>
+          <div style="font-size:11px;color:var(--ink-muted);padding:4px">د</div>
+          <div style="font-size:11px;color:var(--ink-muted);padding:4px">س</div>
+          <div style="font-size:11px;color:var(--ink-muted);padding:4px">چ</div>
+          <div style="font-size:11px;color:var(--ink-muted);padding:4px">پ</div>
+          <div style="font-size:11px;color:var(--ink-muted);padding:4px">ج</div>
+        </div>
+        <div id="week-grid" class="week-grid"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Page: Month ═══ -->
+    <div id="page-month" class="page">
+      <div class="page-content">
+        <div class="month-header-row">
+          <button id="btn-prev-month" class="month-nav-btn">→</button>
+          <h2 id="month-view-title" class="month-title">—</h2>
+          <button id="btn-next-month" class="month-nav-btn">←</button>
+        </div>
+        <div class="month-grid-header">
+          <span>ش</span><span>ی</span><span>د</span><span>س</span><span>چ</span><span>پ</span><span>ج</span>
+        </div>
+        <div id="month-grid" class="month-grid"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Page: Brainstorm ═══ -->
+    <div id="page-brainstorm" class="page">
+      <div class="page-content">
+        <div class="brainstorm-section">
+          <h2 class="section-title">بارش فکری — کارها</h2>
+          <div class="task-input-row">
+            <input id="task-input" class="task-input" type="text" placeholder="کار جدید..." dir="rtl" />
+            <input id="task-date-input" class="task-date-input" type="date" title="تاریخ انجام" />
+            <button id="add-task-btn" class="btn-primary">افزودن</button>
+          </div>
+          <div id="task-list" class="task-list"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Page: Ideas ═══ -->
+    <div id="page-ideas" class="page">
+      <div class="page-content">
+        <h2 class="section-title">بارش ایده</h2>
+        <div class="ideas-tabs">
+          <button class="idea-tab active" data-type="work">ایده‌های کاری</button>
+          <button class="idea-tab" data-type="personal">ایده‌های شخصی</button>
+        </div>
+        <div id="idea-panel-work" class="idea-panel" data-type="work">
+          <button id="add-work-idea" class="btn-secondary" style="margin-bottom:12px;width:100%">+ ایده کاری جدید</button>
+          <div id="idea-list-work"></div>
+        </div>
+        <div id="idea-panel-personal" class="idea-panel" data-type="personal" style="display:none">
+          <button id="add-personal-idea" class="btn-secondary" style="margin-bottom:12px;width:100%">+ ایده شخصی جدید</button>
+          <div id="idea-list-personal"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Page: Tools ═══ -->
+    <div id="page-tools" class="page">
+      <div class="page-content">
+        <h2 class="section-title">ابزارهای کاری</h2>
+        <div style="display:grid;grid-template-columns:1fr 1fr 120px auto;gap:8px;margin-bottom:16px">
+          <input id="tool-name-input" class="task-input" type="text" placeholder="نام سایت/ابزار" dir="rtl" />
+          <input id="tool-url-input" class="task-input" type="url" placeholder="آدرس (https://...)" dir="ltr" />
+          <input id="tool-user-input" class="task-input" type="text" placeholder="یوزرنیم" dir="ltr" />
+          <button id="add-tool-btn" class="btn-primary">افزودن</button>
+        </div>
+        <p style="font-size:12px;color:var(--ink-muted);margin-bottom:12px">
+          نکته: رمز عبور به‌صورت محلی ذخیره می‌شود — برای امنیت بیشتر از یک password manager استفاده کنید.
+        </p>
+        <div id="tool-list" class="tools-list"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Page: Dashboard ═══ -->
+    <div id="page-dashboard" class="page">
+      <div class="page-content">
+        <h2 class="section-title" style="margin-bottom:16px">داشبورد هفتگی</h2>
+
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-habits">—</div>
+            <div class="stat-label">عادت تیک‌شده</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-tasks">—</div>
+            <div class="stat-label">کار انجام‌شده</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-streak">—</div>
+            <div class="stat-label">روز پیاپی</div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px">
+          <div class="card-header"><div class="card-title">نمودار عادت‌ها — ۲۸ روز</div></div>
+          <div class="card-body">
+            <div id="habit-chart" class="habit-chart"></div>
+            <div style="display:flex;gap:12px;margin-top:8px;font-size:11px;color:var(--ink-muted)">
+              <span><span style="display:inline-block;width:10px;height:10px;background:var(--olive);border-radius:2px;margin-left:4px"></span>بیش از ۸۰٪</span>
+              <span><span style="display:inline-block;width:10px;height:10px;background:var(--olive-light);opacity:0.5;border-radius:2px;margin-left:4px"></span>جزئی</span>
+              <span><span style="display:inline-block;width:10px;height:10px;background:var(--cream-dark);border-radius:2px;margin-left:4px"></span>صفر</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header"><div class="card-title">نمودار حال — ۱۴ روز</div></div>
+          <div class="card-body">
+            <div class="chart-canvas-container">
+              <canvas id="mood-chart" style="width:100%;height:160px"></canvas>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- ═══ Page: Voice Notes ═══ -->
+    <div id="page-voice" class="page">
+      <div class="page-content">
+        <h2 class="section-title">یادداشت‌های صوتی</h2>
+        <div style="display:flex;gap:10px;margin-bottom:20px">
+          <button id="start-recording" class="btn-primary">⏺ شروع ضبط</button>
+          <button id="stop-recording" class="btn-secondary" disabled>⏹ توقف</button>
+        </div>
+        <div id="voice-notes-list"></div>
+      </div>
+    </div>
+
+    <!-- ═══ Page: Settings ═══ -->
+    <div id="page-settings" class="page">
+      <div class="page-content">
+        <h2 class="section-title">تنظیمات</h2>
+
+        <div class="settings-section">
+          <div class="settings-section-title">ظاهر</div>
+
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">تصویر پس‌زمینه</div>
+              <div class="settings-sub">فایل تصویری دلخواه</div>
+            </div>
+            <input id="bg-image-input" type="file" accept="image/*" style="font-size:13px;max-width:180px" />
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">رنگ اصلی</div>
+              <div class="settings-sub">رنگ accent برنامه</div>
+            </div>
+            <input id="accent-color-picker" type="color" class="color-picker" />
+          </div>
+
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">پاک کردن پس‌زمینه</div>
+            </div>
+            <button class="btn-secondary" onclick="document.documentElement.style.setProperty('--bg-image','none');window.DB?.remove('bg_image')">پاک کردن</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">اعلان‌ها</div>
+
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">اعلان اوقات شرعی</div>
+              <div class="settings-sub">هنگام اذان نوتیفیکیشن دریافت کنید</div>
+            </div>
+            <div id="notif-toggle" class="toggle"></div>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">Firebase Push (اختیاری)</div>
+          <p style="font-size:13px;color:var(--ink-muted);line-height:1.6;margin-bottom:12px">
+            برای دریافت نوتیفیکیشن حتی وقتی اپ بسته است، به ستاپ Firebase نیاز دارید.
+            فایل <code style="font-size:11px;background:var(--cream-dark);padding:2px 6px;border-radius:3px">FIREBASE_SETUP.md</code> را مطالعه کنید.
+          </p>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">داده‌ها</div>
+          <div class="settings-row">
+            <div>
+              <div class="settings-label">پاک کردن همه داده‌ها</div>
+              <div class="settings-sub" style="color:var(--burgundy)">این عملیات برگشت‌ناپذیر است</div>
+            </div>
+            <button id="clear-data-btn" class="btn-secondary" style="color:var(--burgundy);border-color:var(--burgundy)">پاک کردن</button>
+          </div>
+        </div>
+
+        <div class="settings-section">
+          <div class="settings-section-title">درباره</div>
+          <p style="font-size:13px;color:var(--ink-muted);line-height:1.7">
+            Mahdieh ✨ Planner<br/>
+            Sweet Smile Studio<br/>
+            ۱۲ ماهه — تیر ۱۴۰۴ تا خرداد ۱۴۰۵<br/>
+            شروع هفته: شنبه · تاریخ: شمسی + میلادی
+          </p>
+        </div>
+
+      </div>
+    </div>
+
+  </div><!-- /main -->
+</div><!-- /app -->
+
+<script src="js/persian-date.js"></script>
+<script src="js/prayer-times.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
